@@ -20,6 +20,13 @@ export default function Today() {
           <i style={{ width: "0" }} />
         </div>
       </div>
+      <div className="card" id="rpBar" hidden>
+        <p />
+        <button className="btn" id="rpGet">
+          {"Download"}
+        </button>
+        <button className="ib" id="rpNo" aria-label="Hide" />
+      </div>
       <div className="card" id="bedBar" hidden>
         <p />
         <button className="btn" id="bedStop">

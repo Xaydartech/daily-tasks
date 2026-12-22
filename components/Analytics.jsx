@@ -6,6 +6,17 @@ export default function Analytics() {
         <button className="ib mPrev" aria-label="Previous month" />
         <button className="ib mNext" aria-label="Next month" />
       </div>
+      <div className="card" id="xlCard">
+        <div>
+          <b>
+            {"Excel report"}
+          </b>
+          <p className="sub" id="xlText" />
+        </div>
+        <button className="btn" id="xlBtn">
+          {"Download"}
+        </button>
+      </div>
       <div className="grid two">
         <div className="grid">
           <div className="card">

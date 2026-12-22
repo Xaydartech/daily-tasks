@@ -16,6 +16,7 @@ Every change saved to the `main` branch rebuilds both by itself in a few minutes
 | Screens | Edit the files in `components` |
 | How the app works | Edit `lib/app.js` |
 | Styles | Edit `app/globals.css` |
+| Monthly Excel report | Edit `lib/report.js` |
 
 Do not change `androidId` after people have installed the app. Phones would treat it as a different app.
 

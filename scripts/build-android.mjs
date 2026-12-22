@@ -6,7 +6,7 @@ import { readFileSync as read, writeFileSync as write, existsSync, rmSync, readd
 const app = JSON.parse(read('app.config.json', 'utf8')), n = Number(process.env.GITHUB_RUN_NUMBER || 1);
 const gs = 'firebase/google-services.json', google = existsSync(gs) && JSON.parse(read(gs, 'utf8')).client?.some(c => c.client_info?.android_client_info?.package_name === app.androidId);
 if (existsSync(gs) && !google) throw new Error(`firebase/google-services.json is not for ${app.androidId}. Add an Android app with exactly that package name in Firebase.`);
-const plugins = ['@capacitor/app', '@capacitor/local-notifications', ...(google ? ['@capacitor-firebase/authentication'] : [])];
+const plugins = ['@capacitor/app', '@capacitor/local-notifications', '@capacitor/filesystem', '@capacitor/share', ...(google ? ['@capacitor-firebase/authentication'] : [])];
 write('capacitor.config.json', JSON.stringify({ appId: app.androidId, appName: app.name, webDir: 'out', backgroundColor: app.splashBackground, android: { includePlugins: plugins },
   plugins: { LocalNotifications: { smallIcon: 'ic_stat', iconColor: '#58B47C' }, FirebaseAuthentication: { skipNativeAuth: true, providers: ['google.com'] } } }, null, 2));
 rmSync('android', { recursive: true, force: true });
