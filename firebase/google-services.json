@@ -1,0 +1,12 @@
+{
+  "project_info": { "project_number": "732169697440", "project_id": "daily-tasks-ea11d", "storage_bucket": "daily-tasks-ea11d.firebasestorage.app" },
+  "client": [
+    {
+      "client_info": { "mobilesdk_app_id": "1:732169697440:android:feb068e4a652277a1ff1c5", "android_client_info": { "package_name": "com.xaydartech.dailytasks" } },
+      "oauth_client": [ { "client_id": "732169697440-snos9gq6dvs5tuch03nojh42g67ial91.apps.googleusercontent.com", "client_type": 3 } ],
+      "api_key": [ { "current_key": "AIzaSyDWIRXNmSCtyUJQNAmJ0y_KJZ2yWgbj2rU" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

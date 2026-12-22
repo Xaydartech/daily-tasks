@@ -1,1 +1,8 @@
-{}
+{
+  "apiKey": "AIzaSyDWIRXNmSCtyUJQNAmJ0y_KJZ2yWgbj2rU",
+  "authDomain": "daily-tasks-ea11d.firebaseapp.com",
+  "projectId": "daily-tasks-ea11d",
+  "storageBucket": "daily-tasks-ea11d.firebasestorage.app",
+  "messagingSenderId": "732169697440",
+  "appId": "1:732169697440:web:2d5bad0bcafe3c521ff1c5"
+}
