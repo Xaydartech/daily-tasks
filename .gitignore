@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+android
+next-env.d.ts
+capacitor.config.json
+*.jks
+*.keystore
+*PRIVATE*
+public/icon-*.png
+public/sw.js
+public/version.json

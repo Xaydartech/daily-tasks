@@ -1,0 +1,66 @@
+name: Website and APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: build
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: out }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build
+        env: { TARGET: android }
+      - run: npm run android
+      - name: Prepare the signing key
+        env:
+          KEY: ${{ secrets.KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEY" ] && [ -n "$PASS" ]; then
+            echo "$KEY" | base64 -d > "$RUNNER_TEMP/app.jks"
+            echo "KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "NOTE=Install this file on your Android phone." >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -keystore "$RUNNER_TEMP/app.jks" -alias app -keyalg RSA -keysize 2048 -validity 9999 -storepass testing -keypass testing -dname "CN=Test"
+            echo "KEYSTORE_PASSWORD=testing" >> "$GITHUB_ENV"
+            echo "NOTE=TEST BUILD: signing secrets are missing, so this cannot update later and Google sign-in will not work." >> "$GITHUB_ENV"
+            echo "::warning::Signing secrets are missing. This is a test build only."
+          fi
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/app.jks" >> "$GITHUB_ENV"
+      - name: Build the APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon --stacktrace
+      - run: cp android/app/build/outputs/apk/release/app-release.apk app.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: app, path: app.apk }
+      - name: Publish the download
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "v${{ github.run_number }}" app.apk --title "Version ${{ github.run_number }}" --notes "$NOTE" --latest
