@@ -122,6 +122,16 @@ export default function TaskSheet() {
           </span>
           <input type="checkbox" className="sw" id="fCount" />
         </label>
+        <div className="f" id="fInside">
+          <b>
+            {"Tasks inside this one"}
+          </b>
+          <div id="fSubs" />
+          <div className="chips" id="fSug" />
+          <button type="button" className="btn" id="fSubAdd">
+            {"+ Add a small task"}
+          </button>
+        </div>
         <p className="err" id="fErr" role="alert" />
         <button className="big">
           {"Save task"}
