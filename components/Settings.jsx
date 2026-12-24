@@ -7,6 +7,7 @@ export default function Settings() {
         </h1>
       </div>
       <div id="hostAccount" />
+      <div id="hostPeople" />
       <p className="gt">
         {"Appearance"}
       </p>
